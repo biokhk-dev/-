@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>이모지 랜덤 추첨기 | Emoji Random Selector</title>
+    <!-- Google Fonts: Outfit (English/Global) & Jua (Korean Rounded) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Jua&family=Outfit:wght@400;600;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Cute Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Canvas Confetti CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Controls -->
+        <aside class="sidebar">
+            <div class="logo-area">
+                <span class="logo-emoji">🎉</span>
+                <h1 class="app-title">이모지 추첨기</h1>
+            </div>
+            
+            <div class="card-panel">
+                <div class="input-group">
+                    <label for="student-names">
+                        <i class="fa-solid fa-users"></i> 학생 명단 입력
+                    </label>
+                    <textarea id="student-names" placeholder="이름을 엔터나 쉼표(,)로 구분해서 입력해주세요.&#10;예: 라이언, 어피치, 무지"></textarea>
+                    <div class="input-actions">
+                        <button id="btn-load-sample" class="btn-sub"><i class="fa-solid fa-magic"></i> 샘플 로드</button>
+                        <button id="btn-clear-names" class="btn-sub danger"><i class="fa-solid fa-trash-can"></i> 전체 삭제</button>
+                    </div>
+                </div>
+
+                <div class="settings-group">
+                    <div class="setting-row">
+                        <label for="pick-count">
+                            <i class="fa-solid fa-user-check"></i> 뽑을 인원
+                        </label>
+                        <div class="number-stepper">
+                            <button id="btn-minus" class="stepper-btn">-</button>
+                            <input type="number" id="pick-count" value="1" min="1" max="100">
+                            <button id="btn-plus" class="stepper-btn">+</button>
+                        </div>
+                    </div>
+
+                    <div class="setting-row">
+                        <span class="toggle-label">
+                            <i class="fa-solid fa-user-minus"></i> 중복 추첨 방지
+                        </span>
+                        <label class="switch">
+                            <input type="checkbox" id="prevent-duplicate" checked>
+                            <span class="slider round"></span>
+                        </label>
+                    </div>
+                </div>
+
+                <button id="btn-draw" class="btn-primary">
+                    <span>추첨 시작!</span> <i class="fa-solid fa-paper-plane animate-bounce"></i>
+                </button>
+            </div>
+
+            <!-- History Panel -->
+            <div class="history-card">
+                <div class="history-header">
+                    <h3><i class="fa-solid fa-clock-rotate-left"></i> 추첨 히스토리</h3>
+                    <button id="btn-clear-history" class="btn-icon" title="히스토리 삭제">
+                        <i class="fa-solid fa-rotate-left"></i>
+                    </button>
+                </div>
+                <ul id="history-list" class="history-list">
+                    <!-- History items will be inserted dynamically here -->
+                    <li class="history-empty">아직 추첨 이력이 없습니다.</li>
+                </ul>
+            </div>
+        </aside>
+
+        <!-- Main Display Stage -->
+        <main class="main-content">
+            <header class="main-header">
+                <div class="stats-container">
+                    <div class="stat-badge">
+                        <span class="stat-label">전체 학생</span>
+                        <span id="total-count" class="stat-value">0</span>
+                    </div>
+                    <div class="stat-badge">
+                        <span class="stat-label">남은 학생</span>
+                        <span id="remaining-count" class="stat-value">0</span>
+                    </div>
+                </div>
+                <div class="header-actions">
+                    <button id="btn-reset-pool" class="btn-sub" title="추첨 대상 풀 초기화">
+                        <i class="fa-solid fa-arrows-rotate"></i> 추첨 풀 리셋
+                    </button>
+                </div>
+            </header>
+
+            <!-- Cards Board -->
+            <div class="board-wrapper">
+                <div id="cards-grid" class="cards-grid">
+                    <!-- Student cards will be rendered dynamically here -->
+                </div>
+                <div id="empty-state" class="empty-state">
+                    <span class="empty-icon">🎨</span>
+                    <h2>학생 명단을 입력해 주세요!</h2>
+                    <p>왼쪽 입력창에 이름을 입력하거나 '샘플 로드'를 누르면 귀여운 카드가 생성됩니다.</p>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Celebration Winner Modal Overlay -->
+    <div id="winner-overlay" class="winner-overlay">
+        <div class="winner-modal">
+            <div class="modal-confetti-anchor"></div>
+            <h2 class="winner-title">축하합니다! 🎉</h2>
+            <div class="winner-cards-container" id="winner-cards-container">
+                <!-- Winner cards will be cloned and put here -->
+            </div>
+            <button id="btn-close-winner" class="btn-primary modal-close-btn">
+                <span>확인</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Main Application Logic -->
+    <script src="app.js"></script>
+</body>
+</html>
